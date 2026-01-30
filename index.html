@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role Page Redesign V3 - Squad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f8f9fb;
+      color: #1a1a2e;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* Nav placeholder */
+    .nav {
+      background: white;
+      padding: 12px 24px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #7c3aed;
+    }
+
+    .nav-logo-icon {
+      width: 28px;
+      height: 28px;
+      background: #7c3aed;
+      border-radius: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    /* Back link */
+    .back-link {
+      padding: 16px 32px 0;
+      font-size: 13px;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 32px 32px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+    }
+
+    /* Header section */
+    .header {
+      background: white;
+      border-radius: 12px;
+      padding: 20px 24px;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 8px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .header-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a2e;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .priority-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      background: #fef2f2;
+      color: #dc2626;
+      border-radius: 20px;
+      border: 1px solid #fecaca;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #7c3aed;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: #6b7280;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tag-pill {
+      background: #f0fdf4;
+      padding: 2px 10px;
+      border-radius: 4px;
+      color: #16a34a;
+      font-weight: 500;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 20px;
+      background: white;
+      margin-left: -24px;
+      margin-right: -24px;
+      padding-left: 24px;
+    }
+
+    .tab {
+      padding: 14px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #6b7280;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .tab.active {
+      color: #7c3aed;
+      border-bottom-color: #7c3aed;
+    }
+
+    /* Main content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Standard cards */
+    .card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .card-icon {
+      width: 20px;
+      height: 20px;
+      color: #7c3aed;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      margin-top: 20px;
+    }
+
+    .section-label:first-child {
+      margin-top: 0;
+    }
+
+    /* TL;DR Card */
+    .tldr-card {
+      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+      border: 1px solid #e9d5ff;
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .tldr-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #7c3aed;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .tldr-text {
+      font-size: 14px;
+      color: #1a1a2e;
+      margin-bottom: 10px;
+    }
+
+    .tldr-reqs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tldr-req {
+      background: white;
+      border: 1px solid #e9d5ff;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #7c3aed;
+    }
+
+    /* Text content */
+    .text-block {
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.7;
+    }
+
+    .text-block p {
+      margin-bottom: 12px;
+    }
+
+    .text-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .text-block ul {
+      margin-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .text-block li {
+      margin-bottom: 6px;
+    }
+
+    /* Responsibilities list */
+    .resp-list {
+      list-style: none;
+    }
+
+    .resp-list li {
+      padding: 10px 0;
+      padding-left: 24px;
+      position: relative;
+      font-size: 14px;
+      color: #374151;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .resp-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .resp-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 8px;
+      height: 8px;
+      background: #7c3aed;
+      border-radius: 50%;
+    }
+
+    /* Requirements section */
+    .requirements-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .requirement-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #f9fafb;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .req-check {
+      width: 20px;
+      height: 20px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #16a34a;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Ideal background - companies/industries */
+    .industry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .industry-tag {
+      padding: 6px 14px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .industry-tag.primary {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    /* Example profiles with notes */
+    .profiles-with-notes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      background: #f9fafb;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .profile-card:hover {
+      background: #f3f4f6;
+      border-color: #e5e7eb;
+    }
+
+    .profile-avatar {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      border-radius: 50%;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-avatar.junior {
+      background: linear-gradient(135deg, #34d399, #10b981);
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 2px;
+    }
+
+    .profile-level {
+      font-size: 10px;
+      color: #9ca3af;
+      background: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    .profile-note {
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    /* Flags section */
+    .flags-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .flags-column {
+      padding: 16px;
+      border-radius: 10px;
+    }
+
+    .flags-column.green {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+
+    .flags-column.red {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    .flags-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flags-title.green {
+      color: #16a34a;
+    }
+
+    .flags-title.red {
+      color: #dc2626;
+    }
+
+    .flag-item {
+      font-size: 13px;
+      padding: 6px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .flag-item.green {
+      color: #166534;
+    }
+
+    .flag-item.red {
+      color: #991b1b;
+    }
+
+    /* Logistics section */
+    .logistics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .logistics-item {
+      padding: 16px;
+      background: #f9fafb;
+      border-radius: 10px;
+    }
+
+    .logistics-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .logistics-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .logistics-detail {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .logistics-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .logistics-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: white;
+      border-radius: 6px;
+      color: #374151;
+    }
+
+    /* Interview process - simple visual bullets */
+    .interview-list {
+      list-style: none;
+      display: grid;
+      gap: 0;
+    }
+
+    .interview-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .interview-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .interview-number {
+      width: 28px;
+      height: 28px;
+      background: #7c3aed;
+      color: white;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .interview-content {
+      flex: 1;
+    }
+
+    .interview-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 2px;
+    }
+
+    .interview-desc {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .stat-value.purple {
+      color: #7c3aed;
+    }
+
+    .stat-value.blue {
+      color: #3b82f6;
+    }
+
+    .stat-value.small {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6b7280;
+    }
+
+    /* Rejection feedback cards */
+    .feedback-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .feedback-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .feedback-filter {
+      font-size: 11px;
+      color: #7c3aed;
+      cursor: pointer;
+    }
+
+    .feedback-item {
+      padding: 12px;
+      background: #fafafa;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border-left: 3px solid #e5e7eb;
+    }
+
+    .feedback-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .feedback-candidate {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .feedback-meta {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .feedback-reason {
+      font-size: 12px;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    .feedback-tag {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 8px;
+      background: #fef3c7;
+      color: #92400e;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    /* Design note */
+    .design-note {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1a1a2e;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      max-width: 280px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .design-note strong {
+      color: #a78bfa;
+    }
+  </style>
+</head>
+<body>
+  <!-- Nav placeholder -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"></div>
+      Squad Dashboard
+    </div>
+    <div class="nav-links">
+      <span>Overview</span>
+      <span>My Candidates 10</span>
+      <span>My Roles 3</span>
+      <span>Browse Roles 66</span>
+    </div>
+  </nav>
+
+  <div class="back-link">← Back to My Roles</div>
+
+  <div class="container">
+    <div class="main">
+      <!-- Header -->
+      <div class="header">
+        <div class="header-top">
+          <div class="header-title">
+            Strategy and Ops (Up to 3 hires)
+            <span class="priority-badge">High Priority</span>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary">✦ Submit Candidate</button>
+            <button class="btn btn-secondary">↓ Export JD</button>
+            <button class="btn btn-secondary">☆ Unsave</button>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="meta-item">🏢 Squad</span>
+          <span class="meta-item">📍 NYC</span>
+          <span class="meta-item">💰 $110K - $180K + equity</span>
+          <span class="meta-item">📅 Posted 1 month ago</span>
+          <span class="tag-pill">Operations</span>
+        </div>
+
+        <div class="tabs">
+          <div class="tab active">Role Information</div>
+          <div class="tab">Candidates in Process</div>
+          <div class="tab">Updates</div>
+        </div>
+      </div>
+
+      <!-- TL;DR -->
+      <div class="tldr-card">
+        <div class="tldr-label">TL;DR</div>
+        <div class="tldr-text">Early-stage ops generalist to own end-to-end operations and GTM strategy (70% execution, 30% strategy).</div>
+        <div class="tldr-reqs">
+          <span class="tldr-req">Tier 1 Consulting or High-Growth Startup</span>
+          <span class="tldr-req">0→1 Builder Mentality</span>
+          <span class="tldr-req">Comfortable with Ambiguity</span>
+        </div>
+      </div>
+
+      <!-- 1. COMPANY SECTION -->
+      <div class="card">
+        <div class="card-header">
+          <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+          About the Company
+        </div>
+        <div class="text-block">
+          <p>Squad is a generational opportunity to rethink how recruiting works, and our path to doing so is significantly de-risked. We recently raised a large seed round from top tier investors. We have:</p>
+          <ul>
+            <li><strong>Exponential growth:</strong> We have product-market fit and are growing rapidly. Squad supports hundreds of candidates, recruiters, and employers every day. We've grown 10x in under a year with a 3-person team, spending almost nothing to get here.</li>
+            <li><strong>An AI-first business model:</strong> Our approach is distinctly enabled by AI, but our business will get stronger (not commoditized) as foundation models improve. We are building durability through cross-sided network effects that will compound over time.</li>
+            <li><strong>Top tier investors:</strong> With the traction and vision to support conviction in our model, we raised significant funding from top-tier investors to build an exceptional team of engineers and operators.</li>
+          </ul>
+          <p>Our number one priority is scaling to market demand. We are looking for individuals who are high horsepower, high throughput, and hyper resourceful to help us increase capacity and grow. We move fast and need to move faster.</p>
+          <p>While we have a specific initial focus, our long-term goal is huge in scope. We have an unbelievable amount to figure out and build in the next year, but there is also a near-infinite universe of challenges to dive into as we expand our view.</p>
+        </div>
+      </div>
+
+      <!-- 2. ABOUT THE ROLE -->
+      <div class="card">
+        <div class="card-header">
+          <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          About the Role
+        </div>
+
+        <div class="section-label">Description</div>
+        <div class="text-block">
+          <p>As one of the first team members at Squad, you will have end-to-end responsibility for multiple core parts of our operations and/or go-to-market strategy. This role is crucial to ensuring Squad can scale to meet exponentially growing demand. You will lead cross-functional projects with profound impact on the company, flexing across operations, product, and growth.</p>
+          <p>You will also work directly with our Engineering team to define, build, and launch high-impact automation and new features, leveraging the latest advances in AI.</p>
+          <p>This is an execution-heavy role: expect 30% strategy and 70% hands-on operations, especially in the first 12-18 months. You are excited to work without playbooks, and to build the processes others will follow later.</p>
+        </div>
+
+        <div class="section-label">Key Responsibilities</div>
+        <ul class="resp-list">
+          <li>Managing end-to-end operations as we scale hiring companies and recruiters on the platform</li>
+          <li>Propelling our growth across new verticals, geographies, and market segments</li>
+          <li>Building and scaling new workflows, continuously identifying and implementing AI-powered efficiency gains in collaboration with engineers</li>
+          <li>Exploring, evaluating, and executing on new opportunities for the company, including strategic partnerships and new products</li>
+          <li>Working closely with the founder to make business decisions as we balance speed of growth and long-term profitability</li>
+        </ul>
+      </div>
+
+      <!-- 3. REQUIREMENTS (Separate section) -->
+      <div class="card">
+        <div class="card-header">
+          <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Requirements
+        </div>
+
+        <div class="requirements-grid">
+          <div class="requirement-item">
+            <div class="req-check">✓</div>
+            <div>Experience in a high-intensity environment that required analytical rigor and outcome ownership (e.g., fast-growing startup, consulting, finance, a 0→1 business line at a high-performing org)</div>
+          </div>
+          <div class="requirement-item">
+            <div class="req-check">✓</div>
+            <div>Strong written and verbal communication that makes you effective in internal debates and external relationships</div>
+          </div>
+          <div class="requirement-item">
+            <div class="req-check">✓</div>
+            <div>Track record of moving quickly, finding shortcuts, and going to unreasonable lengths to deliver</div>
+          </div>
+          <div class="requirement-item">
+            <div class="req-check">✓</div>
+            <div>Comfort with ambiguity and fast-shifting priorities</div>
+          </div>
+          <div class="requirement-item">
+            <div class="req-check">✓</div>
+            <div>We're hiring across multiple levels - whether you have 2 years or 10, what matters is the intensity and ownership you've demonstrated</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. IDEAL BACKGROUND (Separate section) -->
+      <div class="card">
+        <div class="card-header">
+          <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Ideal Background
+        </div>
+
+        <div class="section-label">Relevant Industries & Companies</div>
+        <div class="text-block" style="margin-bottom: 20px;">
+          <ul>
+            <li><strong>Tier 1 Consulting:</strong> Bain, McKinsey, BCG</li>
+            <li><strong>Tier 2 Consulting:</strong> LEK, Oliver Wyman, Strategy&, OC&C</li>
+            <li><strong>High-performing marketplaces:</strong> Uber, Airbnb, and other early-stage companies</li>
+            <li><strong>Recruiting startups:</strong> Ashby or similar would be a strong plus</li>
+            <li><strong>Early-stage / high-growth teams:</strong> Where you owned an ambiguous problem end-to-end (e.g., launching a new city/vertical, standing up a 0→1 business line)</li>
+          </ul>
+          <p style="margin-top: 12px;">Especially value people who have chosen faster-moving, ambiguous environments over safer, large corporate paths. Fast ramp into new domains is key; prior exposure to marketplaces, talent/recruiting, or SaaS is a plus but not required.</p>
+        </div>
+
+        <div class="section-label">Example Profiles</div>
+        <p style="font-size: 12px; color: #6b7280; margin-bottom: 12px;">Senior Level</p>
+        <div class="profiles-with-notes" style="margin-bottom: 16px;">
+          <a href="https://www.linkedin.com/in/aviottibozzini" class="profile-card" target="_blank">
+            <div class="profile-avatar">AB</div>
+            <div class="profile-info">
+              <div class="profile-name">Avi Bozzini <span class="profile-level">Sr</span></div>
+              <div class="profile-note">Ex-Bain, led 0→1 ops at growth-stage fintech. Strong analytical + execution combo.</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/charlotteclinger" class="profile-card" target="_blank">
+            <div class="profile-avatar">CC</div>
+            <div class="profile-info">
+              <div class="profile-name">Charlotte Clinger <span class="profile-level">Sr</span></div>
+              <div class="profile-note">McKinsey → Series A startup. Built entire ops function from scratch.</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/sonyaxu" class="profile-card" target="_blank">
+            <div class="profile-avatar">SX</div>
+            <div class="profile-info">
+              <div class="profile-name">Sonya Xu <span class="profile-level">Sr</span></div>
+              <div class="profile-note">Uber city launcher, scrappy marketplace operator mindset.</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/tomershkori" class="profile-card" target="_blank">
+            <div class="profile-avatar">TK</div>
+            <div class="profile-info">
+              <div class="profile-name">Tomer Shkori <span class="profile-level">Sr</span></div>
+              <div class="profile-note">Strategy consulting + founded own startup. Direct communicator.</div>
+            </div>
+          </a>
+        </div>
+
+        <p style="font-size: 12px; color: #6b7280; margin-bottom: 12px;">Junior Level</p>
+        <div class="profiles-with-notes">
+          <a href="https://www.linkedin.com/in/shlokdpatel" class="profile-card" target="_blank">
+            <div class="profile-avatar junior">SP</div>
+            <div class="profile-info">
+              <div class="profile-name">Shlok Patel <span class="profile-level">Jr</span></div>
+              <div class="profile-note">BCG analyst, high ownership for tenure level. Fast learner.</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/tara-p-9b61b5133/" class="profile-card" target="_blank">
+            <div class="profile-avatar junior">TP</div>
+            <div class="profile-info">
+              <div class="profile-name">Tara P. <span class="profile-level">Jr</span></div>
+              <div class="profile-note">Early employee at YC startup, wore many hats.</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/catherine-beddingfield" class="profile-card" target="_blank">
+            <div class="profile-avatar junior">CB</div>
+            <div class="profile-info">
+              <div class="profile-name">Catherine Beddingfield <span class="profile-level">Jr</span></div>
+              <div class="profile-note">Marketplace ops at Airbnb, execution-focused.</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="section-label" style="margin-top: 24px;">Green Flags & Red Flags</div>
+        <div class="flags-container">
+          <div class="flags-column green">
+            <div class="flags-title green">✓ Green Flags</div>
+            <div class="flag-item green">• Chosen faster-moving, ambiguous environments over safer corporate paths</div>
+            <div class="flag-item green">• Demonstrated scrappy, "build from scratch" work</div>
+            <div class="flag-item green">• Clear articulation of why early-stage</div>
+            <div class="flag-item green">• Direct communication style</div>
+            <div class="flag-item green">• Fast ramp in new domains</div>
+          </div>
+          <div class="flags-column red">
+            <div class="flags-title red">✗ Red Flags</div>
+            <div class="flag-item red">• Primary experience in large, slow-moving corporates without evidence of scrappy work</div>
+            <div class="flag-item red">• Experience exclusively in highly regulated, slow-moving sectors</div>
+            <div class="flag-item red">• Big company instincts - defaults to processes that need more resources/time</div>
+            <div class="flag-item red">• Stays at high altitude rather than drilling into details</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. LOGISTICS -->
+      <div class="card">
+        <div class="card-header">
+          <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+          Logistics
+        </div>
+
+        <div class="logistics-grid">
+          <div class="logistics-item">
+            <div class="logistics-label">Location</div>
+            <div class="logistics-value">New York City</div>
+            <div class="logistics-detail">In-person, 5 days/week</div>
+          </div>
+          <div class="logistics-item">
+            <div class="logistics-label">Compensation</div>
+            <div class="logistics-value">$110K - $180K</div>
+            <div class="logistics-detail">Base salary + equity</div>
+          </div>
+          <div class="logistics-item">
+            <div class="logistics-label">Open Positions</div>
+            <div class="logistics-value">1-3 hires</div>
+            <div class="logistics-detail">Varying levels of seniority</div>
+          </div>
+        </div>
+
+        <div class="section-label">Benefits & Perks</div>
+        <div class="logistics-tags">
+          <span class="logistics-tag">🍽️ Lunch provided daily</span>
+          <span class="logistics-tag">🌙 Dinner after 7pm</span>
+          <span class="logistics-tag">✈️ Relocation support available</span>
+        </div>
+
+        <div class="section-label">Other Details</div>
+        <div class="text-block">
+          <p style="font-size: 13px; color: #6b7280; margin: 0;">Relocation support available for strong candidates. Lunch at the office every day and dinner at the office after 7pm.</p>
+        </div>
+      </div>
+
+      <!-- 6. INTERVIEW PROCESS -->
+      <div class="card">
+        <div class="card-header">
+          <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          Interview Process
+        </div>
+
+        <ul class="interview-list">
+          <li class="interview-item">
+            <div class="interview-number">1</div>
+            <div class="interview-content">
+              <div class="interview-title">Intro Call</div>
+              <div class="interview-desc">Initial conversation to assess mutual fit and interest</div>
+            </div>
+          </li>
+          <li class="interview-item">
+            <div class="interview-number">2</div>
+            <div class="interview-content">
+              <div class="interview-title">Analytical Case Study</div>
+              <div class="interview-desc">Problem-solving exercise to evaluate analytical rigor</div>
+            </div>
+          </li>
+          <li class="interview-item">
+            <div class="interview-number">3</div>
+            <div class="interview-content">
+              <div class="interview-title">Experience Interview</div>
+              <div class="interview-desc">Deep dive into past work and ownership demonstrated</div>
+            </div>
+          </li>
+          <li class="interview-item">
+            <div class="interview-number">4</div>
+            <div class="interview-content">
+              <div class="interview-title">Onsite Day</div>
+              <div class="interview-desc">Ops case, product case, and culture interview</div>
+            </div>
+          </li>
+          <li class="interview-item">
+            <div class="interview-number">5</div>
+            <div class="interview-content">
+              <div class="interview-title">Reference Checks</div>
+              <div class="interview-desc">Final step before offer</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Under Review</div>
+          <div class="stat-value purple">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Interviewing</div>
+          <div class="stat-value blue">13</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Shared</div>
+          <div class="stat-value purple">37</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Last Update</div>
+          <div class="stat-value small">7 hours ago</div>
+        </div>
+      </div>
+
+      <!-- Rejection Feedback Cards -->
+      <div class="feedback-card">
+        <div class="feedback-header">
+          <div class="feedback-title">📋 Rejection Feedback</div>
+          <span class="feedback-filter">Filter ▾</span>
+        </div>
+
+        <div class="feedback-item">
+          <div class="feedback-candidate">Investment Banking Associate @ Citi</div>
+          <div class="feedback-meta">Rejected after 1st Interview · Jan 28</div>
+          <div class="feedback-reason">Pass. Not bad but didn't meet the bar. Articulate and professional with entrepreneurial background, but long-winded and tends to say what she thinks I want to hear. Direct communication is essential.</div>
+          <span class="feedback-tag">Communication style</span>
+        </div>
+
+        <div class="feedback-item">
+          <div class="feedback-candidate">Consultant @ Keystone AI</div>
+          <div class="feedback-meta">Rejected after 1st Interview · Jan 28</div>
+          <div class="feedback-reason">Pass. Borderlines but not a hell yes. His attitude suggests he thrives in more structured environments. Comes across as textbook consulting, not scrappy problem-solving.</div>
+          <span class="feedback-tag">Big company instincts</span>
+        </div>
+
+        <div class="feedback-item">
+          <div class="feedback-candidate">Senior Consultant @ Oliver Wyman</div>
+          <div class="feedback-meta">Rejected after 1st Interview · Jan 28</div>
+          <div class="feedback-reason">Pass. Good guy but communication style and energy not a fit. Seems a little green for early stage startup.</div>
+          <span class="feedback-tag">Stage fit</span>
+        </div>
+
+        <div class="feedback-item">
+          <div class="feedback-candidate">Senior Associate @ Uber</div>
+          <div class="feedback-meta">Rejected after 2nd Interview · Jan 26</div>
+          <div class="feedback-reason">Good energy, personable. But answers lacked depth - stayed at high altitude rather than drilling into edge cases. Big company default suggestions.</div>
+          <span class="feedback-tag">Depth of thinking</span>
+        </div>
+
+        <div style="text-align: center; padding-top: 12px;">
+          <span style="font-size: 12px; color: #7c3aed; cursor: pointer;">View all 15 rejections →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-note">
+    <strong>V3 Redesign</strong><br>
+    Split Requirements & Ideal Background<br>
+    Profile cards with notes<br>
+    Simpler interview bullets
+  </div>
+</body>
+</html>
